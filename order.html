@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ファミレス磯の注文ページ。お好きなメニューを選び、店内またはお持ち帰りでご注文いただけます。"
+    />
+    <title>注文 | ファミレス磯</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="order.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ファミレス磯公式サイトへ">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-wave"></span></span>
+        <span>
+          <strong>ファミレス磯</strong>
+          <small>SEAFOOD FAMILY RESTAURANT</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">メニューを開く</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html">公式サイト</a>
+        <a href="#items">商品を選ぶ</a>
+        <a href="#cart">買い物かご</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="order-hero">
+        <div class="order-hero-inner">
+          <a class="back-link" href="index.html">← ファミレス磯公式サイト</a>
+          <p class="eyebrow">ISO ONLINE ORDER</p>
+          <h1>注文</h1>
+          <p>食べたいメニューを選んで、磯のおいしさを楽しもう。</p>
+          <a class="order-cart-shortcut" href="#cart">かごを見る <span id="cart-count">0</span></a>
+        </div>
+      </section>
+
+      <section id="items" class="order-section">
+        <div class="order-section-heading">
+          <p class="eyebrow">STEP 1</p>
+          <h2>メニューを選ぶ</h2>
+          <p>商品を押すと、数量や寿司を選べます。</p>
+        </div>
+        <div id="product-list" class="product-list" aria-label="注文できる商品"></div>
+      </section>
+
+      <section id="customize" class="customize-section" hidden>
+        <div class="customize-card">
+          <div class="customize-heading">
+            <p class="eyebrow">STEP 2</p>
+            <h2 id="selected-product-name">商品を選択</h2>
+            <button id="close-customize" class="text-button" type="button">閉じる</button>
+          </div>
+          <form id="customize-form">
+            <input id="selected-product-id" type="hidden" />
+            <div class="customize-field">
+              <label for="quantity">個数</label>
+              <div class="quantity-control">
+                <button id="quantity-minus" type="button" aria-label="個数を1つ減らす">−</button>
+                <input id="quantity" type="number" min="1" max="20" value="1" required />
+                <button id="quantity-plus" type="button" aria-label="個数を1つ増やす">＋</button>
+              </div>
+            </div>
+            <fieldset id="sushi-options" class="sushi-options">
+              <legend>寿司2貫を選ぶ <span>1食につき追加50円</span></legend>
+              <p class="field-help">好きなネタを2つ選択してください。同じネタを2つ選んでもOKです。</p>
+              <div class="sushi-selects">
+                <label for="sushi-one">1貫目
+                  <select id="sushi-one">
+                    <option value="ウニ">ウニ</option>
+                    <option value="ハンバーグ">ハンバーグ</option>
+                    <option value="サーモン">サーモン</option>
+                    <option value="いくら">いくら</option>
+                    <option value="エビ">エビ</option>
+                    <option value="マグロ">マグロ</option>
+                    <option value="納豆">納豆</option>
+                  </select>
+                </label>
+                <label for="sushi-two">2貫目
+                  <select id="sushi-two">
+                    <option value="ウニ">ウニ</option>
+                    <option value="ハンバーグ">ハンバーグ</option>
+                    <option value="サーモン" selected>サーモン</option>
+                    <option value="いくら">いくら</option>
+                    <option value="エビ">エビ</option>
+                    <option value="マグロ">マグロ</option>
+                    <option value="納豆">納豆</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="service-options">
+              <legend>店内・お持ち帰り</legend>
+              <div class="service-choice">
+                <label><input type="radio" name="service" value="店内" checked /> 店内</label>
+                <label><input type="radio" name="service" value="お持ち帰り" /> お持ち帰り</label>
+              </div>
+            </fieldset>
+            <div class="customize-footer">
+              <p>小計 <strong id="item-subtotal">¥0</strong></p>
+              <button class="button button-primary" type="submit">かごに入れる <span>＋</span></button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="cart" class="cart-section">
+        <div class="order-section-heading">
+          <p class="eyebrow">STEP 3</p>
+          <h2>買い物かご</h2>
+          <p>内容を確認して「注文する」を押してください。</p>
+        </div>
+        <div class="cart-card">
+          <div id="cart-items" class="cart-items">
+            <p class="empty-cart">かごは空です。メニューを選んでください。</p>
+          </div>
+          <div class="cart-total">
+            <span>合計金額</span>
+            <strong id="cart-total">¥0</strong>
+          </div>
+          <p class="demo-notice">※こちらは架空の注文デモです。実際の注文・決済は行われません。</p>
+          <button id="order-button" class="button button-primary order-button" type="button" disabled>
+            注文する <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="checkout" class="checkout-section" hidden>
+        <div class="checkout-card">
+          <p class="eyebrow">STEP 4</p>
+          <h2>ご注文内容の確認</h2>
+          <p class="checkout-intro">以下の金額で架空の決済を行います。実際のお金はかかりません。</p>
+          <div id="checkout-summary" class="checkout-summary"></div>
+          <div class="checkout-total"><span>お支払い合計</span><strong id="checkout-total">¥0</strong></div>
+          <button id="fake-payment" class="button button-primary order-button" type="button">
+            架空決済をする（請求されません） <span>✓</span>
+          </button>
+          <button id="back-to-cart" class="text-button" type="button">かごに戻る</button>
+        </div>
+      </section>
+
+      <section id="complete" class="complete-section" hidden>
+        <div class="complete-card">
+          <span class="complete-check" aria-hidden="true">✓</span>
+          <p class="eyebrow">DEMO ORDER COMPLETE</p>
+          <h2>ご注文ありがとうございます！</h2>
+          <p>これは架空の注文デモです。実際の注文やお支払いは発生していません。</p>
+          <a class="button button-primary" href="index.html">公式サイトへ戻る <span>→</span></a>
+          <button id="new-order" class="text-button" type="button">続けて注文する</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <strong>ファミレス磯</strong>
+        <span>SEAFOOD FAMILY RESTAURANT</span>
+      </div>
+      <a class="footer-phone" href="tel:0120-0113-0110">
+        <span>ご予約・お問い合わせ</span>
+        <strong>0120-0113-0110</strong>
+      </a>
+      <p>© 2026 ファミレス磯グループ</p>
+    </footer>
+    <script src="script.js"></script>
+    <script src="order.js"></script>
+  </body>
+</html>
