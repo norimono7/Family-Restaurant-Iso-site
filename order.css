@@ -104,6 +104,131 @@
   font-size: 14px;
 }
 
+.winter-section {
+  position: relative;
+  overflow: hidden;
+  padding: 66px 0 72px;
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(255, 255, 255, 0.92) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 88% 70%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px),
+    linear-gradient(145deg, #eaf6f7, #f7fbfa 52%, #dceff1);
+  background-size: 38px 42px, 56px 58px, auto;
+}
+
+.winter-section::before,
+.winter-section::after {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  content: "";
+  border: 1px solid rgba(25, 166, 183, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.winter-section::before {
+  top: -120px;
+  left: -95px;
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.22), 0 0 0 38px rgba(25, 166, 183, 0.04);
+}
+
+.winter-section::after {
+  right: -110px;
+  bottom: -140px;
+  box-shadow: 0 0 0 20px rgba(255, 255, 255, 0.2), 0 0 0 42px rgba(25, 166, 183, 0.04);
+}
+
+.winter-section-inner {
+  position: relative;
+  z-index: 1;
+  width: min(940px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.winter-heading {
+  position: relative;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.winter-heading .eyebrow {
+  margin: 14px 0 7px;
+  color: #39899b;
+}
+
+.winter-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.35;
+}
+
+.winter-heading > p:last-child {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.winter-ribbon {
+  display: inline-block;
+  padding: 5px 16px;
+  border: 1px solid #b7dadd;
+  border-radius: 999px;
+  color: #246b7f;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.winter-product-button {
+  border-color: #cfe3e5;
+  background: rgba(255, 255, 255, 0.93);
+}
+
+.winter-product-button .product-icon {
+  color: #317b8b;
+  background: #e5f3f3;
+}
+
+.winter-product-button .product-info small {
+  color: #488591;
+}
+
+.winter-product-button .product-price {
+  color: #236b80;
+}
+
+.winter-product-button .product-arrow {
+  color: #69aeba;
+}
+
+.winter-product-button:hover,
+.winter-product-button:focus-visible {
+  border-color: #75b9c1;
+  box-shadow: 0 10px 24px rgba(57, 137, 155, 0.16);
+}
+
+.winter-snow {
+  position: absolute;
+  z-index: 1;
+  color: rgba(69, 153, 167, 0.18);
+  pointer-events: none;
+}
+
+.winter-snow-one {
+  top: 60px;
+  left: max(24px, calc((100% - 1060px) / 2));
+  font-size: 80px;
+}
+
+.winter-snow-two {
+  right: max(24px, calc((100% - 1040px) / 2));
+  bottom: 45px;
+  font-size: 100px;
+}
+
 .product-list {
   display: grid;
   gap: 12px;
@@ -558,6 +683,26 @@
   .cart-section {
     width: calc(100% - 32px);
     padding: 52px 0;
+  }
+
+  .winter-section {
+    padding: 52px 0;
+  }
+
+  .winter-section-inner {
+    width: calc(100% - 32px);
+  }
+
+  .winter-snow-one {
+    top: 24px;
+    left: -4px;
+    font-size: 48px;
+  }
+
+  .winter-snow-two {
+    right: -12px;
+    bottom: 25px;
+    font-size: 58px;
   }
 
   .product-button {

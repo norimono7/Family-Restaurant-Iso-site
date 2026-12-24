@@ -1,3 +1,12 @@
+const winterMenuItems = [
+  { id: "winter-salmon", name: "サーモンだらけ", price: 350, icon: "🐟", seasonal: true },
+  { id: "winter-uni", name: "ウニだらけ", price: 400, icon: "🟠", seasonal: true },
+  { id: "winter-curry", name: "クリスマスカラーカレー", price: 350, icon: "🍛", seasonal: true },
+  { id: "winter-seafood-cake", name: "海鮮クリスマスケーキ", price: 500, icon: "🎂", seasonal: true },
+  { id: "winter-hotpot", name: "海鮮だけの鍋", price: 420, icon: "🍲", seasonal: true },
+  { id: "winter-sweet-spicy", name: "海の甘辛煮", price: 390, icon: "🦑", seasonal: true },
+];
+
 const menuItems = [
   { id: "iso-set", name: "磯定食", price: 300, icon: "🍱" },
   { id: "allergy-set", name: "アレルギー定食", price: 200, icon: "🥗", note: "アレルギー対応については店舗にご確認ください。" },
@@ -16,6 +25,7 @@ const menuItems = [
 ];
 
 const productList = document.querySelector("#product-list");
+const winterProductList = document.querySelector("#winter-product-list");
 const customizeSection = document.querySelector("#customize");
 const customizeForm = document.querySelector("#customize-form");
 const quantityInput = document.querySelector("#quantity");
@@ -33,23 +43,31 @@ let serviceType = "店内";
 
 const yen = (amount) => `¥${amount.toLocaleString("ja-JP")}`;
 
-menuItems.forEach((item) => {
-  const button = document.createElement("button");
-  button.className = "product-button";
-  button.type = "button";
-  button.dataset.productId = item.id;
-  button.innerHTML = `
-    <span class="product-icon" aria-hidden="true">${item.icon}</span>
-    <span class="product-info">
-      <strong>${item.name}</strong>
-      <small>${item.note ?? (item.sushiBuffet ? "お好きな寿司を食べ放題" : "寿司2貫を追加できます（＋50円）")}</small>
-    </span>
-    <span class="product-price">${yen(item.price)}</span>
-    <span class="product-arrow" aria-hidden="true">›</span>
-  `;
-  button.addEventListener("click", () => selectProduct(item));
-  productList.append(button);
-});
+function renderMenuItems(items, list, seasonal = false) {
+  items.forEach((item) => {
+    const button = document.createElement("button");
+    const description = item.seasonal
+      ? "冬限定・寿司2貫を追加できます（＋50円）"
+      : item.note ?? (item.sushiBuffet ? "お好きな寿司を食べ放題" : "寿司2貫を追加できます（＋50円）");
+    button.className = seasonal ? "product-button winter-product-button" : "product-button";
+    button.type = "button";
+    button.dataset.productId = item.id;
+    button.innerHTML = `
+      <span class="product-icon" aria-hidden="true">${item.icon}</span>
+      <span class="product-info">
+        <strong>${item.name}</strong>
+        <small>${description}</small>
+      </span>
+      <span class="product-price">${yen(item.price)}</span>
+      <span class="product-arrow" aria-hidden="true">›</span>
+    `;
+    button.addEventListener("click", () => selectProduct(item));
+    list.append(button);
+  });
+}
+
+renderMenuItems(winterMenuItems, winterProductList, true);
+renderMenuItems(menuItems, productList);
 
 function selectProduct(item) {
   selectedProduct = item;
@@ -185,7 +203,6 @@ function renderCheckout() {
     line.className = "summary-line";
     const name = document.createElement("span");
     const sushiText = entry.sushi.length ? `寿司2貫（${entry.sushi.join("・")}）` : "寿司食べ放題";
-    name.innerHTML = "";
     const productName = document.createElement("strong");
     productName.textContent = `${entry.product.name} × ${entry.quantity}`;
     const details = document.createElement("small");
