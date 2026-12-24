@@ -50,6 +50,30 @@
   color: #daedf0;
 }
 
+.winter-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 5px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.winter-hero-link:hover {
+  background: rgba(255, 255, 255, 0.17);
+  transform: translateY(-1px);
+}
+
+.winter-hero-link span {
+  color: var(--yellow);
+}
+
 .order-cart-shortcut {
   position: absolute;
   right: 0;
@@ -677,6 +701,12 @@
   .order-hero-inner > p:not(.eyebrow) {
     max-width: 68%;
     font-size: 13px;
+  }
+
+  .winter-hero-link {
+    margin-top: 14px;
+    padding: 8px 10px;
+    font-size: 11px;
   }
 
   .order-section,
